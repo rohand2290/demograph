@@ -1,13 +1,5 @@
 # demograph
 
-[![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![Edition 2024](https://img.shields.io/badge/Edition-2024-orange?style=for-the-badge&logo=rust&logoColor=white)](https://doc.rust-lang.org/edition-guide/rust-2024/)
-[![GitHub](https://img.shields.io/badge/GitHub-demograph-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rohand2290/demograph)
-
-[![Stars](https://img.shields.io/github/stars/rohand2290/demograph?style=for-the-badge&logo=github)](https://github.com/rohand2290/demograph/stargazers)
-[![Forks](https://img.shields.io/github/forks/rohand2290/demograph?style=for-the-badge&logo=github)](https://github.com/rohand2290/demograph/forks)
-[![Issues](https://img.shields.io/github/issues/rohand2290/demograph?style=for-the-badge&logo=github)](https://github.com/rohand2290/demograph/issues)
-[![Last commit](https://img.shields.io/github/last-commit/rohand2290/demograph?style=for-the-badge&logo=github)](https://github.com/rohand2290/demograph/commits/main)
 
 A small in-memory property graph in Rust, queried by a register-based virtual machine. It has no external dependencies.
 
