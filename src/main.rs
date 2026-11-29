@@ -9,9 +9,9 @@ fn main() {
     let rohan = g.add_node("Person", HashMap::from([("name".to_string(), Value::Str("Rohan".to_string()))]));
     let alex = g.add_node("Person", HashMap::from([("name".to_string(), Value::Str("Alex".to_string()))]));
     let sam = g.add_node("Person", HashMap::from([("name".to_string(), Value::Str("Sam".to_string()))]));
-    g.add_edge(rohan, alex, "KNOWS");
-    g.add_edge(rohan, sam, "KNOWS");
-    g.add_edge(alex, sam, "KNOWS");
+    g.add_edge(rohan, alex, "KNOWS").unwrap();
+    g.add_edge(rohan, sam, "KNOWS").unwrap();
+    g.add_edge(alex, sam, "KNOWS").unwrap();
 
     // names of everyone Rohan knows
     for &friend in &g.out_neighbors(rohan, "KNOWS") {
