@@ -1,7 +1,7 @@
 # demograph
 
 
-A small in-memory property graph in Rust, queried by a register-based virtual machine. It has no external dependencies.
+A small in-memory property graph in Rust. It has no external dependencies.
 
 ## Quick start
 
@@ -13,7 +13,7 @@ cd demograph
 cargo run
 ```
 
-The demo builds a graph where Rohan knows Alex and Sam, and Alex knows Sam. It then asks for the names of everyone Rohan knows:
+The demo builds a graph where Rohan knows Alex and Sam, and Alex knows Sam. It then prints the names of everyone Rohan knows:
 
 ```text
 Some(Str("Alex"))
@@ -26,19 +26,6 @@ Some(Str("Sam"))
 | --- | --- |
 | [`graph`](src/graph.rs) | Labeled nodes and typed, directed edges, with a label index and neighbor lookups |
 | [`value`](src/value.rs) | Property values: `Str`, `Int`, `Float`, `Bool` |
-| [`vm`](src/vm.rs) | Executes a list of instructions against a graph |
-
-The VM has 8 registers that hold node IDs and 4 cursors that iterate over lists of nodes.
-
-| Instruction | Effect |
-| --- | --- |
-| `Scan` | Open a cursor over all nodes with a label |
-| `Expand` | Open a cursor over a node's outgoing neighbors of one edge type |
-| `Next` | Load the cursor's next node into a register, or jump to `done` if exhausted |
-| `SkipIfNe` | Jump to `target` if a node property does not equal a value |
-| `Emit` | Append a node property to the results |
-| `Jump` | Jump to `target` |
-| `Halt` | Stop execution |
 
 ## Usage
 
@@ -47,26 +34,22 @@ use std::collections::HashMap;
 
 use demo_graph::graph::Graph;
 use demo_graph::value::Value;
-use demo_graph::vm::{Instr, Vm};
 
 fn main() {
     let mut g = Graph::new();
     let name = Value::Str("Ada".to_string());
     g.add_node("Person", HashMap::from([("name".to_string(), name)]));
 
-    // Emit the name of every Person
-    let prog = vec![
-        Instr::Scan { cursor: 0, label: "Person".to_string() },
-        Instr::Next { cursor: 0, dst: 0, done: 4 },
-        Instr::Emit { node: 0, key: "name".to_string() },
-        Instr::Jump { target: 1 },
-        Instr::Halt,
-    ];
-
-    let mut vm = Vm::new();
-    vm.run(&g, &prog);
-    println!("{:?}", vm.results); // [Some(Str("Ada"))]
+    // Print the name of every Person
+    for &id in g.find_by_label("Person") {
+        println!("{:?}", g.get_node_prop(id, "name")); // Some(Str("Ada"))
+    }
 }
 ```
 
-Programs aren't validated. An out-of-range register, cursor, or jump target will panic. Use a new `Vm` for each run.
+`out_neighbors` and `in_neighbors` panic if the node ID doesn't exist.
+
+## Roadmap
+
+- Write operations (updating and deleting nodes, edges, and properties)
+- A write-ahead log for durability
